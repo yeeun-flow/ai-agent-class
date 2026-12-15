@@ -1,0 +1,10 @@
+# <type>(<scope>): <subject>
+#
+# type: feat | fix | chore | docs | refactor | test | ci
+# scope: 변경 영역 (optional) - agent, skill, rule, config ...
+# subject: 소문자 동사원형으로 시작, 72자 이하
+#
+# 예시:
+#   feat(agent): add code-reviewer sub-agent
+#   fix(skill): correct security checklist
+#   chore: initialize Claude Code configuration
