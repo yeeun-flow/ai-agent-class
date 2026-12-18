@@ -1,0 +1,43 @@
+name: Weekly Engineering & AI Metrics
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # 매주 월요일 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  metrics-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Code Churn 계산을 위해 전체 커밋 이력 필요
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run dev-metrics
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PYTHONPATH=tools/dev-metrics/src python3 -m dev_metrics run \
+            --config metrics.config.toml \
+            --vcs github \
+            --out-md metrics-report.md \
+            --out-json metrics-report.json
+          cat metrics-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-dev-metrics
+          path: |
+            metrics-report.md
+            metrics-report.json

@@ -1,0 +1,39 @@
+# Portable AI & Delivery Metrics Configuration
+# Copy this file to your target repository as `metrics.config.toml` and adjust values.
+
+[project]
+name = "my-service"
+repo_path = "."                 # Relative to this config file or absolute path
+vcs = "git-only"                # "git-only" | "github" (uses `gh` CLI when "github")
+main_branch = "HEAD"            # e.g. "main", "master", "live", "product", or "HEAD"
+exclude_paths = [
+  "*.lock",
+  "package-lock.json",
+  "pnpm-lock.yaml",
+  "yarn.lock",
+  "**/generated/**",
+  "**/*.snap",
+  "dist/**",
+  "build/**",
+]
+
+[metrics]
+churn_window_days = 14          # Lines modified/deleted within N days of being added = Code Churn
+hotfix_pattern = "(?i)(^|\\b)(hotfix|revert|rollback|fix/urgent)(\\b|:|/)"
+large_pr_threshold = 600        # Additions + deletions warning threshold
+
+[ai_detection]
+pr_label = "ai-assisted"
+pr_body_regex = "(?i)\\[x\\]\\s*ai"
+git_trailer_regex = "(?i)(Co-Authored-By:.*(Claude|Copilot|Cursor|Gemini|Codex)|AI-Assisted:\\s*true)"
+
+[periods]
+# Optional: specify ISO dates (YYYY-MM-DD) for Before/After comparison.
+# Leave empty strings to analyze the entire history as a single period.
+baseline_start = ""
+baseline_end = ""
+current_start = ""
+current_end = ""
+
+[privacy]
+anonymize_authors = true        # Hash author names/emails by default (team-level diagnostics only)
