@@ -141,7 +141,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--until", default=None, help="git log --until filter")
     p_run.add_argument("--baseline", default=None, help="Before period YYYY-MM-DD:YYYY-MM-DD")
     p_run.add_argument("--current", default=None, help="After period YYYY-MM-DD:YYYY-MM-DD")
-    p_run.add_argument("--pr-limit", type=int, default=300, help="Max merged PRs to fetch via gh")
+    p_run.add_argument("--pr-limit", type=int, default=100, help="Max merged PRs to fetch via gh")
     p_run.add_argument("--out-md", default=None, help="Write Markdown report to file")
     p_run.add_argument("--out-json", default=None, help="Write JSON summary to file")
     p_run.set_defaults(func=_cmd_run)

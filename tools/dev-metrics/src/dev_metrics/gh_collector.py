@@ -66,7 +66,7 @@ def _parse_iso(ts: str | None) -> datetime | None:
 
 def collect_github_prs(
     config: MetricsConfig,
-    limit: int = 300,
+    limit: int = 100,
 ) -> tuple[list[PRRecord], str | None]:
     """Collect merged PRs via `gh pr list`. Returns (records, warning_message)."""
     if config.vcs != "github":
@@ -75,9 +75,10 @@ def collect_github_prs(
     if shutil.which("gh") is None:
         return [], "`gh` CLI가 설치되어 있지 않아 git-only 모드로 실행했습니다."
 
+    # Omit `commits` in bulk `gh pr list` to stay well below GitHub GraphQL's 500k node limit.
     fields = (
         "number,title,author,createdAt,mergedAt,additions,deletions,"
-        "changedFiles,labels,body,reviews,commits"
+        "changedFiles,labels,body,reviews"
     )
     cmd = [
         "gh",
